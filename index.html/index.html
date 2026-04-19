@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dc_awm</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: #050510;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* خلفية متحركة */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* الكارد */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 30px;
+    width: 320px;
+    border-radius: 20px;
+    background: rgba(0,0,50,0.3);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0,150,255,0.6);
+    animation: fadeIn 1.5s ease;
+}
+
+/* صورة */
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #00aaff;
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px #00aaff;
+}
+
+/* نص */
+h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+/* الأزرار */
+.link {
+    display: block;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(90deg, #008cff, #00c6ff);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.link::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: 0.5s;
+}
+
+.link:hover::before {
+    left: 100%;
+}
+
+.link:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #00aaff;
+}
+
+/* انيميشن */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+    <img src="avatar.jpg" class="avatar">
+
+    <h1>dc_awm</h1>
+    <p>Headshot King 🎯 | Free Fire</p>
+
+    <a href="#" class="link">🎮 YouTube</a>
+    <a href="#" class="link">🎥 TikTok</a>
+    <a href="#" class="link">📸 Instagram</a>
+</div>
+
+<script>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 100; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2,
+        d: Math.random() * 2
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#00aaff";
+
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    update();
+}
+
+function update() {
+    particles.forEach(p => {
+        p.y += p.d;
+        if (p.y > canvas.height) {
+            p.y = 0;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+setInterval(draw, 30);
+</script>
+
+</body>
+</html>
